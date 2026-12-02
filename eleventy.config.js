@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import footnote from 'markdown-it-footnote';
 import { heatmap } from './lib/heatmap.js';
+import { externalLinks } from './lib/external-links.js';
+import site from './src/_data/site.js';
 
 const topics = JSON.parse(readFileSync('src/_data/topics.json', 'utf8'));
 const topicNames = new Map(topics.map((t) => [t.slug, t.name]));
@@ -51,6 +53,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('absoluteUrls', (html, base) => html.replace(/(href|src)="\//g, `$1="${base}/`));
 
   eleventyConfig.addShortcode('heatmap', heatmap);
+
+  // Links to other sites open in a new tab. HTML pages only: the feed and sitemap stay as they are.
+  // outputPath is false for anything with `permalink: false`, such as drafts in a production build.
+  eleventyConfig.addTransform('externalLinks', function (content) {
+    const out = this.page.outputPath;
+    return typeof out === 'string' && out.endsWith('.html') ? externalLinks(content, site.url) : content;
+  });
 
   return {
     dir: { input: 'src', includes: '_includes', data: '_data', output: '_site' },

@@ -39,5 +39,6 @@ npm start        # http://localhost:8080, reloads as you edit
 | `src/style.css` | all the styling |
 | `src/_data/github.js` | fetches the GitHub contribution graph at build time |
 | `lib/heatmap.js` | draws that graph as SVG |
+| `lib/external-links.js` | makes links to other sites open in a new tab |
 | `.github/workflows/deploy.yml` | build and deploy on push, plus a daily rebuild |
 | `scripts/import-wordpress.mjs` | one-off import from emanuele.cc; delete once WordPress is gone |
